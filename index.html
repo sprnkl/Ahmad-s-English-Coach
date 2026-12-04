@@ -50,6 +50,9 @@
     <!-- MAIN CONTENT AREA -->
     <div id="app-content" class="container mx-auto max-w-3xl p-4 min-h-[60vh]"></div>
 
+    <!-- LERNINHALTE (alle Lernfelder) -->
+    <script src="lernfelder.js"></script>
+
     <!-- JAVASCRIPT LOGIC -->
     <script>
         // ==========================================
@@ -80,611 +83,14 @@
             }
         };
 
-        const COURSE_DATA = [
-            // UNIT 1
-            {
-                id: "unit1",
-                title: { en: "1: Free Time", de: "1: Freizeit", ar: "1: وقت الفراغ" }, 
-                icon: "⚽",
-                vocab: [
-                    // Die bisherigen 8
-                    { en: "play football", de: "Fußball spielen", ar: "يلعب كرة القدم", icon: "⚽" },
-                    { en: "watch TV", de: "fernsehen", ar: "يشاهد التلفاز", icon: "📺" },
-                    { en: "sleep", de: "schlafen", ar: "ينام", icon: "😴" },
-                    { en: "meet friends", de: "Freunde treffen", ar: "يقابل الأصدقاء", icon: "🤝" },
-                    { en: "play games", de: "Spiele spielen", ar: "يلعب الألعاب", icon: "🎮" },
-                    { en: "eat pizza", de: "Pizza essen", ar: "يأكل البيتزا", icon: "🍕" },
-                    { en: "go to the park", de: "in den Park gehen", ar: "يذهب للحديقة", icon: "🌳" },
-                    { en: "listen to music", de: "Musik hören", ar: "يستمع للموسيقى", icon: "🎧" },
-                    
-                    // Die 20 neuen Wörter (Simple Present)
-                    { en: "read a book", de: "ein Buch lesen", ar: "يقرأ كتاباً", icon: "📖" },
-                    { en: "go swimming", de: "schwimmen gehen", ar: "يذهب للسباحة", icon: "🏊" },
-                    { en: "play tennis", de: "Tennis spielen", ar: "يلعب التنس", icon: "🎾" },
-                    { en: "ride a horse", de: "reiten", ar: "يركب حصان", icon: "🐎" },
-                    { en: "cook dinner", de: "Abendessen kochen", ar: "يطبخ العشاء", icon: "🍳" },
-                    { en: "paint a picture", de: "ein Bild malen", ar: "يرسم صورة", icon: "🎨" },
-                    { en: "sing a song", de: "ein Lied singen", ar: "يغني أغنية", icon: "🎤" },
-                    { en: "dance", de: "tanzen", ar: "يرقص", icon: "💃" },
-                    { en: "travel", de: "reisen", ar: "يسافر", icon: "✈️" },
-                    { en: "visit family", de: "Familie besuchen", ar: "يزور العائلة", icon: "👨‍👩‍👧‍👦" },
-                    { en: "go shopping", de: "einkaufen gehen", ar: "يذهب للتسوق", icon: "🛍️" },
-                    { en: "eat ice cream", de: "Eis essen", ar: "يأكل الآيس كريم", icon: "🍦" },
-                    { en: "drink tea", de: "Tee trinken", ar: "يشرب الشاي", icon: "☕" },
-                    { en: "write an email", de: "E-Mail schreiben", ar: "يكتب رسالة", icon: "📧" },
-                    { en: "take a photo", de: "Foto machen", ar: "يلتقط صورة", icon: "📸" },
-                    { en: "walk the dog", de: "Hund ausführen", ar: "يمشي الكلب", icon: "🐕" },
-                    { en: "play guitar", de: "Gitarre spielen", ar: "يعزف الجيتار", icon: "🎸" },
-                    { en: "watch a movie", de: "Film schauen", ar: "يشاهد فيلماً", icon: "🎬" },
-                    { en: "go to the beach", de: "zum Strand gehen", ar: "يذهب للشاطئ", icon: "🏖️" },
-                    { en: "ride a scooter", de: "Roller fahren", ar: "يركب سكوتر", icon: "🛴" }
-                ],
-                sentenceParts: {
-                    col1: { title: "Person", items: ["I", "We", "They"] },
-                    col2: { title: "Action (Simple Present)", items: ["play football", "watch TV", "eat pizza", "meet friends"] },
-                    col3: { title: "Time/Place", items: ["at the weekend", "in the park", "at home", "every day"] }
-                }
-            }, // <--- Komma nicht vergessen!
-            // UNIT 2
-            {
-               id: "unit2",
-                title: { en: "2: Hobbies", de: "2: Hobbys", ar: "2: الهوايات" },
-                icon: "🎮",
-                vocab: [
-                    // Die bisherigen 6
-                    { en: "read comics", de: "Comics lesen", ar: "يقرأ قصص", icon: "📚" },
-                    { en: "ride a bike", de: "Rad fahren", ar: "يركب دراجة", icon: "🚲" },
-                    { en: "swim", de: "schwimmen", ar: "يسبح", icon: "🏊" },
-                    { en: "draw", de: "malen", ar: "يرسم", icon: "🎨" },
-                    { en: "play cards", de: "Karten spielen", ar: "يلعب ورق", icon: "🃏" },
-                    { en: "dance", de: "tanzen", ar: "يرقص", icon: "💃" },
-
-                    // Die 20 neuen Hobbys
-                    { en: "play basketball", de: "Basketball spielen", ar: "يلعب كرة السلة", icon: "🏀" },
-                    { en: "play volleyball", de: "Volleyball spielen", ar: "يلعب الكرة الطائرة", icon: "🏐" },
-                    { en: "play chess", de: "Schach spielen", ar: "يلعب الشطرنج", icon: "♟️" },
-                    { en: "do karate", de: "Karate machen", ar: "يمارس الكاراتيه", icon: "🥋" },
-                    { en: "do gymnastics", de: "turnen", ar: "يمارس الجمباز", icon: "🤸" },
-                    { en: "jog", de: "joggen", ar: "يهرول", icon: "🏃" },
-                    { en: "hike", de: "wandern", ar: "يتنزه", icon: "🥾" },
-                    { en: "fish", de: "angeln", ar: "يصطاد السمك", icon: "🎣" },
-                    { en: "camp", de: "zelten", ar: "يخيم", icon: "⛺" },
-                    { en: "surf", de: "surfen", ar: "يركب الأمواج", icon: "🏄" },
-                    { en: "ski", de: "Ski fahren", ar: "يتزلج على الجليد", icon: "🎿" },
-                    { en: "skate", de: "Skateboard fahren", ar: "يتزلج", icon: "🛹" },
-                    { en: "sew", de: "nähen", ar: "يخيط", icon: "🧵" },
-                    { en: "knit", de: "stricken", ar: "يحيك", icon: "🧶" },
-                    { en: "collect stamps", de: "Briefmarken sammeln", ar: "يجمع طوابع", icon: "✉️" },
-                    { en: "collect coins", de: "Münzen sammeln", ar: "يجمع عملات", icon: "🪙" },
-                    { en: "do puzzles", de: "puzzeln", ar: "يحل الألغاز", icon: "🧩" },
-                    { en: "play drums", de: "Schlagzeug spielen", ar: "يعزف الطبول", icon: "🥁" },
-                    { en: "play violin", de: "Geige spielen", ar: "يعزف الكمان", icon: "🎻" },
-                    { en: "garden", de: "gärtnern", ar: "يعتني بالحديقة", icon: "🌻" }
-                ],
-                sentenceParts: {
-                    col1: { title: "Time", items: ["Every day", "Sometimes"] },
-                    col2: { title: "Person", items: ["I", "We"] },
-                    col3: { title: "Action", items: ["read comics", "ride a bike", "swim", "dance"] }
-                }
-            },
-            // UNIT 3
-            {
-                id: "unit3",
-                title: { en: "3: School", de: "3: Schule", ar: "3: المدرسة" },
-                icon: "🏫",
-                vocab: [
-                    // Die bisherigen 6
-                    { en: "Math", de: "Mathe", ar: "رياضيات", icon: "📐" },
-                    { en: "English", de: "Englisch", ar: "إنجليزي", icon: "🇬🇧" },
-                    { en: "pen", de: "Stift", ar: "قلم", icon: "🖊️" },
-                    { en: "bag", de: "Tasche", ar: "حقيبة", icon: "🎒" },
-                    { en: "book", de: "Buch", ar: "كتاب", icon: "📖" },
-                    { en: "ruler", de: "Lineal", ar: "مسطرة", icon: "📏" },
-
-                    // Die 20 neuen Schulwörter
-                    { en: "teacher", de: "Lehrer", ar: "معلم", icon: "👨‍🏫" },
-                    { en: "student", de: "Schüler", ar: "طالب", icon: "👨‍🎓" },
-                    { en: "classroom", de: "Klassenzimmer", ar: "فصل دراسي", icon: "🏫" },
-                    { en: "board", de: "Tafel", ar: "سبورة", icon: "🟩" },
-                    { en: "desk", de: "Schreibtisch", ar: "مكتب", icon: "🖥️" },
-                    { en: "chair", de: "Stuhl", ar: "كرسي", icon: "🪑" },
-                    { en: "map", de: "Landkarte", ar: "خريطة", icon: "🗺️" },
-                    { en: "globe", de: "Globus", ar: "كرة أرضية", icon: "🌍" },
-                    { en: "pencil case", de: "Federmäppchen", ar: "مقلمة", icon: "👝" },
-                    { en: "scissors", de: "Schere", ar: "مقص", icon: "✂️" },
-                    { en: "glue", de: "Kleber", ar: "صمغ", icon: "🧴" },
-                    { en: "paper", de: "Papier", ar: "ورق", icon: "📄" },
-                    { en: "notebook", de: "Heft", ar: "دفتر", icon: "📓" },
-                    { en: "eraser", de: "Radiergummi", ar: "ممحاة", icon: "🧼" },
-                    { en: "computer", de: "Computer", ar: "كمبيوتر", icon: "💻" },
-                    { en: "gym", de: "Turnhalle", ar: "صالة رياضية", icon: "🏀" },
-                    { en: "library", de: "Bibliothek", ar: "مكتبة", icon: "📚" },
-                    { en: "playground", de: "Spielplatz", ar: "ملعب", icon: "🛝" },
-                    { en: "sharpener", de: "Anspitzer", ar: "مبراة", icon: "✏️" },
-                    { en: "calculator", de: "Taschenrechner", ar: "آلة حاسبة", icon: "🧮" }
-                ],
-                sentenceParts: {
-                    col1: { title: "Day", items: ["On Monday", "On Tuesday"] },
-                    col2: { title: "Person", items: ["I", "We"] },
-                    col3: { title: "Have", items: ["have Math", "have English", "have a test"] }
-                }
-            },
-            // UNIT 4
-            {
-                                id: "unit4",
-                title: { en: "4: Town", de: "4: Stadt", ar: "4: المدينة" },
-                icon: "🏙️",
-                vocab: [
-                    // Die bisherigen
-                    { en: "cinema", de: "Kino", ar: "سينما", icon: "🍿" },
-                    { en: "park", de: "Park", ar: "حديقة", icon: "🌳" },
-                    { en: "supermarket", de: "Supermarkt", ar: "سوبر ماركت", icon: "🛒" },
-                    { en: "school", de: "Schule", ar: "مدرسة", icon: "🏫" },
-                    { en: "go left", de: "links gehen", ar: "يسار", icon: "⬅️" },
-                    { en: "go right", de: "rechts gehen", ar: "يمين", icon: "➡️" },
-                    { en: "stop", de: "stopp", ar: "قف", icon: "🛑" },
-
-                    // 20 neue Wörter
-                    { en: "hospital", de: "Krankenhaus", ar: "مستشفى", icon: "🏥" },
-                    { en: "police station", de: "Polizeiwache", ar: "قسم الشرطة", icon: "👮" },
-                    { en: "fire station", de: "Feuerwehr", ar: "محطة إطفاء", icon: "🚒" },
-                    { en: "bakery", de: "Bäckerei", ar: "مخبز", icon: "🥐" },
-                    { en: "pharmacy", de: "Apotheke", ar: "صيدلية", icon: "💊" },
-                    { en: "restaurant", de: "Restaurant", ar: "مطعم", icon: "🍽️" },
-                    { en: "cafe", de: "Café", ar: "مقهى", icon: "☕" },
-                    { en: "hotel", de: "Hotel", ar: "فندق", icon: "🏨" },
-                    { en: "bus stop", de: "Bushaltestelle", ar: "موقف حافلات", icon: "🚏" },
-                    { en: "train station", de: "Bahnhof", ar: "محطة قطار", icon: "🚉" },
-                    { en: "airport", de: "Flughafen", ar: "مطار", icon: "✈️" },
-                    { en: "bridge", de: "Brücke", ar: "جسر", icon: "🌉" },
-                    { en: "street", de: "Straße", ar: "شارع", icon: "🛣️" },
-                    { en: "traffic light", de: "Ampel", ar: "إشارة مرور", icon: "🚦" },
-                    { en: "post office", de: "Post", ar: "مكتب بريد", icon: "📮" },
-                    { en: "mosque", de: "Moschee", ar: "مسجد", icon: "🕌" },
-                    { en: "church", de: "Kirche", ar: "كنيسة", icon: "⛪" },
-                    { en: "playground", de: "Spielplatz", ar: "ملعب", icon: "🛝" },
-                    { en: "stadium", de: "Stadion", ar: "ملعب رياضي", icon: "🏟️" },
-                    { en: "zoo", de: "Zoo", ar: "حديقة حيوان", icon: "🦁" }
-                ],
-                sentenceParts: {
-                    col1: { title: "Imperative", items: ["Please go", "Go", "Walk"] },
-                    col2: { title: "Direction", items: ["left", "right", "straight", "to the bakery"] },
-                    col3: { title: "Place/Distance", items: ["to the cinema", "to the park", "for 100 meters"] }
-                }
-            },
-            // UNIT 5
-            {
-                                id: "unit5",
-                title: { en: "5: Shopping", de: "5: Einkaufen", ar: "5: التسوق" },
-                icon: "🛍️",
-                vocab: [
-                    // Die bisherigen 6
-                    { en: "t-shirt", de: "T-Shirt", ar: "قميص", icon: "👕" },
-                    { en: "jeans", de: "Jeans", ar: "جينز", icon: "👖" },
-                    { en: "apple", de: "Apfel", ar: "تفاحة", icon: "🍎" },
-                    { en: "banana", de: "Banane", ar: "موزة", icon: "🍌" },
-                    { en: "buy", de: "kaufen", ar: "يشتري", icon: "💳" },
-                    { en: "money", de: "Geld", ar: "مال", icon: "💶" },
-
-                    // 20 neue Wörter (Kleidung & Supermarkt)
-                    { en: "shoes", de: "Schuhe", ar: "أحذية", icon: "👟" },
-                    { en: "jacket", de: "Jacke", ar: "جاكيت", icon: "🧥" },
-                    { en: "hat", de: "Hut/Mütze", ar: "قبعة", icon: "🧢" },
-                    { en: "dress", de: "Kleid", ar: "فستان", icon: "👗" },
-                    { en: "skirt", de: "Rock", ar: "تنورة", icon: "👚" },
-                    { en: "socks", de: "Socken", ar: "جوارب", icon: "🧦" },
-                    { en: "bag", de: "Tasche/Tüte", ar: "حقيبة", icon: "🛍️" },
-                    { en: "basket", de: "Einkaufskorb", ar: "سلة", icon: "🧺" },
-                    { en: "bread", de: "Brot", ar: "خبز", icon: "🍞" },
-                    { en: "milk", de: "Milch", ar: "حليب", icon: "🥛" },
-                    { en: "egg", de: "Ei", ar: "بيضة", icon: "🥚" },
-                    { en: "cheese", de: "Käse", ar: "جبن", icon: "🧀" },
-                    { en: "meat", de: "Fleisch", ar: "لحم", icon: "🥩" },
-                    { en: "fish", de: "Fisch", ar: "سمك", icon: "🐟" },
-                    { en: "rice", de: "Reis", ar: "أرز", icon: "🍚" },
-                    { en: "sugar", de: "Zucker", ar: "سكر", icon: "🧂" },
-                    { en: "chocolate", de: "Schokolade", ar: "شوكولاتة", icon: "🍫" },
-                    { en: "orange", de: "Orange", ar: "برتقال", icon: "🍊" },
-                    { en: "potato", de: "Kartoffel", ar: "بطاطس", icon: "🥔" },
-                    { en: "tomato", de: "Tomate", ar: "طماطم", icon: "🍅" }
-                ],
-                sentenceParts: {
-                    col1: { title: "Person", items: ["I", "We"] },
-                    col2: { title: "Verb", items: ["buy", "want", "need"] },
-                    col3: { title: "Item", items: ["a t-shirt", "milk", "an apple", "bread"] }
-                },
-                opinions: [
-                    { en: "cheap", de: "billig", ar: "رخيص", type: "pos" },
-                    { en: "expensive", de: "teuer", ar: "غالي", type: "neg" },
-                    { en: "nice", de: "schön", ar: "جميل", type: "pos" },
-                    { en: "ugly", de: "hässlich", ar: "قبيح", type: "neg" }
-                ]
-            },
-            // UNIT 6
-            {
-                id: "unit6",
-                title: { en: "6: My Body", de: "6: Körper", ar: "6: جسمي" },
-                icon: "💪",
-                vocab: [
-                    // Die bisherigen 6
-                    { en: "head", de: "Kopf", ar: "رأس", icon: "😶" },
-                    { en: "arm", de: "Arm", ar: "ذراع", icon: "💪" },
-                    { en: "leg", de: "Bein", ar: "ساق", icon: "🦵" },
-                    { en: "hand", de: "Hand", ar: "يد", icon: "✋" },
-                    { en: "foot", de: "Fuß", ar: "قدم", icon: "🦶" },
-                    { en: "eye", de: "Auge", ar: "عين", icon: "👁️" },
-
-                    // 20 neue Wörter (Körperteile)
-                    { en: "nose", de: "Nase", ar: "أنف", icon: "👃" },
-                    { en: "mouth", de: "Mund", ar: "فم", icon: "👄" },
-                    { en: "ear", de: "Ohr", ar: "أذن", icon: "👂" },
-                    { en: "hair", de: "Haare", ar: "شعر", icon: "💇" },
-                    { en: "tooth", de: "Zahn", ar: "سن", icon: "🦷" },
-                    { en: "finger", de: "Finger", ar: "إصبع", icon: "👆" },
-                    { en: "toe", de: "Zeh", ar: "إصبع القدم", icon: "🦶" },
-                    { en: "knee", de: "Knie", ar: "ركبة", icon: "🦵" },
-                    { en: "shoulder", de: "Schulter", ar: "كتف", icon: "🤷" },
-                    { en: "stomach", de: "Bauch/Magen", ar: "معدة", icon: "🤰" },
-                    { en: "back", de: "Rücken", ar: "ظهر", icon: "🔙" },
-                    { en: "neck", de: "Hals", ar: "رقبة", icon: "🧣" },
-                    { en: "face", de: "Gesicht", ar: "وجه", icon: "😀" },
-                    { en: "lips", de: "Lippen", ar: "شفاه", icon: "💋" },
-                    { en: "tongue", de: "Zunge", ar: "لسان", icon: "👅" },
-                    { en: "heart", de: "Herz", ar: "قلب", icon: "❤️" },
-                    { en: "brain", de: "Gehirn", ar: "دماغ", icon: "🧠" },
-                    { en: "skin", de: "Haut", ar: "جلد", icon: "✋" },
-                    { en: "bone", de: "Knochen", ar: "عظم", icon: "🦴" },
-                    { en: "muscle", de: "Muskel", ar: "عضلة", icon: "💪" }
-                ],
-                sentenceParts: {
-                    col1: { title: "Command", items: ["Touch your", "Point to your", "Move your"] },
-                    col2: { title: "Side/Adjective", items: ["left", "right", "long", "short"] },
-                    col3: { title: "Part", items: ["hand", "foot", "nose", "ear"] }
-                },
-                opinions: [
-                    { en: "strong", de: "stark", ar: "قوي", type: "pos" },
-                    { en: "weak", de: "schwach", ar: "ضعيف", type: "neg" },
-                    { en: "healthy", de: "gesund", ar: "صحي", type: "pos" },
-                    { en: "sick", de: "krank", ar: "مريض", type: "neg" }
-                ]
-            },
-            // UNIT 7
-            {
-                                id: "unit7",
-                title: { en: "7: Travel", de: "7: Reisen", ar: "7: السفر" },
-                icon: "✈️",
-                vocab: [
-                    // Die bisherigen 6
-                    { en: "train", de: "Zug", ar: "قطار", icon: "🚆" },
-                    { en: "bus", de: "Bus", ar: "حافلة", icon: "🚌" },
-                    { en: "plane", de: "Flugzeug", ar: "طائرة", icon: "✈️" },
-                    { en: "car", de: "Auto", ar: "سيارة", icon: "🚗" },
-                    { en: "ticket", de: "Ticket", ar: "تذكرة", icon: "🎫" },
-                    { en: "hotel", de: "Hotel", ar: "فندق", icon: "🏨" },
-
-                    // 20 neue Reisewörter
-                    { en: "suitcase", de: "Koffer", ar: "حقيبة سفر", icon: "🧳" },
-                    { en: "passport", de: "Reisepass", ar: "جواز سفر", icon: "🛂" },
-                    { en: "backpack", de: "Rucksack", ar: "حقيبة ظهر", icon: "🎒" },
-                    { en: "map", de: "Landkarte", ar: "خريطة", icon: "🗺️" },
-                    { en: "camera", de: "Kamera", ar: "كاميرا", icon: "📷" },
-                    { en: "taxi", de: "Taxi", ar: "سيارة أجرة", icon: "🚕" },
-                    { en: "boat", de: "Boot", ar: "قارب", icon: "⛵" },
-                    { en: "bicycle", de: "Fahrrad", ar: "دراجة", icon: "🚲" },
-                    { en: "airport", de: "Flughafen", ar: "مطار", icon: "🛫" },
-                    { en: "train station", de: "Bahnhof", ar: "محطة قطار", icon: "🚉" },
-                    { en: "bus stop", de: "Bushaltestelle", ar: "موقف حافلات", icon: "🚏" },
-                    { en: "beach", de: "Strand", ar: "شاطئ", icon: "🏖️" },
-                    { en: "sea", de: "Meer", ar: "بحر", icon: "🌊" },
-                    { en: "mountain", de: "Berg", ar: "جبل", icon: "⛰️" },
-                    { en: "tent", de: "Zelt", ar: "خيمة", icon: "⛺" },
-                    { en: "postcard", de: "Postkarte", ar: "بطاقة بريدية", icon: "🖼️" },
-                    { en: "sunglasses", de: "Sonnenbrille", ar: "نظارة شمسية", icon: "🕶️" },
-                    { en: "sun", de: "Sonne", ar: "شمس", icon: "☀️" },
-                    { en: "umbrella", de: "Regenschirm", ar: "مظلة", icon: "☂️" },
-                    { en: "picnic", de: "Picknick", ar: "نزهة", icon: "🧺" }
-                ],
-                sentenceParts: {
-                    col1: { title: "Time", items: ["In summer", "On Monday", "Tomorrow"] },
-                    col2: { title: "Person", items: ["I", "We", "My family"] },
-                    col3: { title: "Action", items: ["go by bus", "go by car", "fly to London", "go to the beach"] }
-                },
-                opinions: [
-                    { en: "fast", de: "schnell", ar: "سريع", type: "pos" },
-                    { en: "slow", de: "langsam", ar: "بطيء", type: "neg" },
-                    { en: "exciting", de: "aufregend", ar: "مثير", type: "pos" },
-                    { en: "boring", de: "langweilig", ar: "ممل", type: "neg" }
-                ]
-            },
-            // UNIT 8
-            {
-                id: "unit8",
-                title: { en: "8: Animals", de: "8: Tiere", ar: "8: الحيوانات" },
-                icon: "🐾",
-                vocab: [
-                    // Die bisherigen 6
-                    { en: "dog", de: "Hund", ar: "كلب", icon: "🐕" },
-                    { en: "cat", de: "Katze", ar: "قطة", icon: "🐈" },
-                    { en: "lion", de: "Löwe", ar: "أسد", icon: "🦁" },
-                    { en: "elephant", de: "Elefant", ar: "فيل", icon: "🐘" },
-                    { en: "bird", de: "Vogel", ar: "طائر", icon: "🐦" },
-                    { en: "fish", de: "Fisch", ar: "سمكة", icon: "🐟" },
-
-                    // 20 neue Tiere
-                    { en: "tiger", de: "Tiger", ar: "نمر", icon: "🐅" },
-                    { en: "monkey", de: "Affe", ar: "قرد", icon: "🐒" },
-                    { en: "bear", de: "Bär", ar: "دب", icon: "🐻" },
-                    { en: "rabbit", de: "Hase", ar: "أرنب", icon: "🐇" },
-                    { en: "horse", de: "Pferd", ar: "حصان", icon: "🐎" },
-                    { en: "cow", de: "Kuh", ar: "بقرة", icon: "🐄" },
-                    { en: "pig", de: "Schwein", ar: "خنزير", icon: "🐖" },
-                    { en: "sheep", de: "Schaf", ar: "خروف", icon: "🐑" },
-                    { en: "chicken", de: "Huhn", ar: "دجاجة", icon: "🐔" },
-                    { en: "duck", de: "Ente", ar: "بطة", icon: "🦆" },
-                    { en: "mouse", de: "Maus", ar: "فأر", icon: "🐁" },
-                    { en: "snake", de: "Schlange", ar: "ثعبان", icon: "🐍" },
-                    { en: "frog", de: "Frosch", ar: "ضفدع", icon: "🐸" },
-                    { en: "turtle", de: "Schildkröte", ar: "سلحفاة", icon: "🐢" },
-                    { en: "spider", de: "Spinne", ar: "عنكبوت", icon: "🕷️" },
-                    { en: "bee", de: "Biene", ar: "نحلة", icon: "🐝" },
-                    { en: "butterfly", de: "Schmetterling", ar: "فراشة", icon: "🦋" },
-                    { en: "crocodile", de: "Krokodil", ar: "تمساح", icon: "🐊" },
-                    { en: "giraffe", de: "Giraffe", ar: "زرافة", icon: "🦒" },
-                    { en: "zebra", de: "Zebra", ar: "حمار وحشي", icon: "🦓" }
-                ],
-                sentenceParts: {
-                    col1: { title: "Start", items: ["Look, a", "I see a"] },
-                    col2: { title: "Adjective", items: ["big", "small", "fast", "green"] },
-                    col3: { title: "Animal", items: ["lion", "elephant", "cat", "frog"] }
-                },
-                opinions: [
-                    { en: "cute", de: "süß", ar: "لطيف", type: "pos" },
-                    { en: "dangerous", de: "gefährlich", ar: "خطير", type: "neg" },
-                    { en: "fast", de: "schnell", ar: "سريع", type: "pos" },
-                    { en: "strong", de: "stark", ar: "قوي", type: "pos" }
-                ]
-            },
-            // UNIT 9
-            {
-                                id: "unit9",
-                title: { en: "9: Food & Drinks", de: "9: Essen & Trinken", ar: "9: الطعام والشراب" },
-                icon: "🍔",
-                vocab: [
-                    // Die bisherigen 8
-                    { en: "burger", de: "Burger", ar: "برغر", icon: "🍔" },
-                    { en: "pizza", de: "Pizza", ar: "بيتزا", icon: "🍕" },
-                    { en: "salad", de: "Salat", ar: "سلطة", icon: "🥗" },
-                    { en: "apple", de: "Apfel", ar: "تفاحة", icon: "🍎" },
-                    { en: "water", de: "Wasser", ar: "ماء", icon: "💧" },
-                    { en: "milk", de: "Milch", ar: "حليب", icon: "🥛" },
-                    { en: "juice", de: "Saft", ar: "عصير", icon: "🧃" },
-                    { en: "cake", de: "Kuchen", ar: "كعكة", icon: "🍰" },
-
-                    // 20 neue Wörter (Essen & Trinken)
-                    { en: "bread", de: "Brot", ar: "خبز", icon: "🍞" },
-                    { en: "cheese", de: "Käse", ar: "جبن", icon: "🧀" },
-                    { en: "egg", de: "Ei", ar: "بيضة", icon: "🥚" },
-                    { en: "meat", de: "Fleisch", ar: "لحم", icon: "🥩" },
-                    { en: "fish", de: "Fisch", ar: "سمك", icon: "🐟" },
-                    { en: "rice", de: "Reis", ar: "أرز", icon: "🍚" },
-                    { en: "pasta", de: "Nudeln", ar: "معكرونة", icon: "🍝" },
-                    { en: "potato", de: "Kartoffel", ar: "بطاطس", icon: "🥔" },
-                    { en: "tomato", de: "Tomate", ar: "طماطم", icon: "🍅" },
-                    { en: "carrot", de: "Karotte", ar: "جزر", icon: "🥕" },
-                    { en: "cucumber", de: "Gurke", ar: "خيار", icon: "🥒" },
-                    { en: "banana", de: "Banane", ar: "موز", icon: "🍌" },
-                    { en: "orange", de: "Orange", ar: "برتقال", icon: "🍊" },
-                    { en: "grapes", de: "Trauben", ar: "عنب", icon: "🍇" },
-                    { en: "strawberry", de: "Erdbeere", ar: "فراولة", icon: "🍓" },
-                    { en: "chocolate", de: "Schokolade", ar: "شوكولاتة", icon: "🍫" },
-                    { en: "ice cream", de: "Eis", ar: "آيس كريم", icon: "🍦" },
-                    { en: "tea", de: "Tee", ar: "شاي", icon: "☕" },
-                    { en: "coffee", de: "Kaffee", ar: "قهوة", icon: "☕" },
-                    { en: "soup", de: "Suppe", ar: "حساء", icon: "🥣" }
-                ],
-                sentenceParts: {
-                    col1: { title: "Polite", items: ["I like", "I want", "Can I have"] },
-                    col2: { title: "Action", items: ["to eat", "to drink"] },
-                    col3: { title: "Item", items: ["a burger", "salad", "water", "tea", "an apple"] }
-                },
-                opinions: [
-                    { en: "delicious", de: "lecker", ar: "لذيذ", type: "pos" },
-                    { en: "yummy", de: "lecker (ugs.)", ar: "شهي", type: "pos" },
-                    { en: "hot", de: "heiß", ar: "ساخن", type: "neu" },
-                    { en: "cold", de: "kalt", ar: "بارد", type: "neu" }
-                ]
-            },
-            // UNIT 10
-            {
-                               id: "unit10",
-                title: { en: "10: My Day", de: "10: Mein Tag", ar: "10: يومي" },
-                icon: "⏰",
-                vocab: [
-                    // Die bisherigen 8
-                    { en: "morning", de: "Morgen", ar: "صباح", icon: "🌅" },
-                    { en: "night", de: "Nacht", ar: "ليل", icon: "🌙" },
-                    { en: "bed", de: "Bett", ar: "سرير", icon: "🛏️" },
-                    { en: "clock", de: "Uhr", ar: "ساعة", icon: "⏰" },
-                    { en: "breakfast", de: "Frühstück", ar: "إفطار", icon: "🥣" },
-                    { en: "school bus", de: "Schulbus", ar: "حافلة المدرسة", icon: "🚌" },
-                    { en: "homework", de: "Hausaufgaben", ar: "واجب منزلي", icon: "📝" },
-                    { en: "shower", de: "Dusche", ar: "استحمام", icon: "🚿" },
-
-                    // 20 neue Wörter (Tagesablauf)
-                    { en: "alarm clock", de: "Wecker", ar: "منبه", icon: "⏰" },
-                    { en: "toothbrush", de: "Zahnbürste", ar: "فرشاة أسنان", icon: "🪥" },
-                    { en: "toothpaste", de: "Zahnpasta", ar: "معجون أسنان", icon: "tub" },
-                    { en: "soap", de: "Seife", ar: "صابون", icon: "🧼" },
-                    { en: "towel", de: "Handtuch", ar: "منشفة", icon: "🧖" },
-                    { en: "lunch", de: "Mittagessen", ar: "غداء", icon: "🍝" },
-                    { en: "dinner", de: "Abendessen", ar: "عشاء", icon: "🍲" },
-                    { en: "afternoon", de: "Nachmittag", ar: "بعد الظهر", icon: "☀️" },
-                    { en: "evening", de: "Abend", ar: "مساء", icon: "🌆" },
-                    { en: "week", de: "Woche", ar: "أسبوع", icon: "📅" },
-                    { en: "weekend", de: "Wochenende", ar: "عطلة نهاية الأسبوع", icon: "🎉" },
-                    { en: "today", de: "heute", ar: "اليوم", icon: "👇" },
-                    { en: "tomorrow", de: "morgen", ar: "غداً", icon: "👉" },
-                    { en: "hour", de: "Stunde", ar: "ساعة", icon: "⏳" },
-                    { en: "minute", de: "Minute", ar: "دقيقة", icon: "⏱️" },
-                    { en: "pyjamas", de: "Schlafanzug", ar: "بيجامة", icon: "👕" },
-                    { en: "pillow", de: "Kissen", ar: "وسادة", icon: "🛌" },
-                    { en: "school bag", de: "Schultasche", ar: "حقيبة مدرسية", icon: "🎒" },
-                    { en: "bus stop", de: "Bushaltestelle", ar: "موقف حافلات", icon: "🚏" },
-                    { en: "home", de: "Zuhause", ar: "منزل", icon: "🏠" }
-                ],
-                sentenceParts: {
-                    col1: { title: "Time", items: ["In the morning", "At 8 o'clock", "In the evening"] },
-                    col2: { title: "Person", items: ["I", "We", "He"] },
-                    col3: { title: "Action", items: ["get up", "eat breakfast", "go to school", "go to bed"] }
-                }
-            },
-            // UNIT 12
-            {
-                id: "unit12", title: { en: "12: Clothes", de: "12: Kleidung", ar: "12: الملابس" }, icon: "🧥",
-                vocab: [
-                    { en: "jacket", de: "Jacke", ar: "جاكيت", icon: "🧥" },
-                    { en: "hat", de: "Hut", ar: "قبعة", icon: "🧢" },
-                    { en: "shoes", de: "Schuhe", ar: "أحذية", icon: "👟" },
-                    { en: "socks", de: "Socken", ar: "جوارب", icon: "🧦" },
-                    { en: "pullover", de: "Pulli", ar: "بلوفر", icon: "🧥" }
-                ],
-                sentenceParts: {
-                    col1: { title: "Person", items: ["I", "He", "She"] },
-                    col2: { title: "Verb", items: ["wear", "wears"] },
-                    col3: { title: "Item", items: ["a jacket", "a hat", "blue shoes"] }
-                }
-            },
-            // UNIT 13
-            {
-                id: "unit13", title: { en: "13: Weather", de: "13: Wetter", ar: "13: الطقس" }, icon: "☀️",
-                vocab: [
-                    { en: "sun", de: "Sonne", ar: "شمس", icon: "☀️" },
-                    { en: "rain", de: "Regen", ar: "مطر", icon: "🌧️" },
-                    { en: "wind", de: "Wind", ar: "رياح", icon: "💨" },
-                    { en: "hot", de: "heiß", ar: "حار", icon: "🥵" },
-                    { en: "cold", de: "kalt", ar: "بارد", icon: "🥶" }
-                ],
-                sentenceParts: {
-                    col1: { title: "Time", items: ["Today", "Tomorrow"] },
-                    col2: { title: "Verb", items: ["is", "will be"] },
-                    col3: { title: "Weather", items: ["sunny", "rainy", "hot", "cold"] }
-                }
-            },
-            // UNIT 14
-            {
-                id: "unit14", title: { en: "14: Numbers", de: "14: Zahlen", ar: "14: الأرقام" }, icon: "🔢",
-                vocab: [
-                    { en: "one", de: "Eins", ar: "واحد", icon: "1️⃣" },
-                    { en: "two", de: "Zwei", ar: "اثنان", icon: "2️⃣" },
-                    { en: "three", de: "Drei", ar: "ثلاثة", icon: "3️⃣" },
-                    { en: "four", de: "Vier", ar: "أربعة", icon: "4️⃣" },
-                    { en: "five", de: "Fünf", ar: "خمسة", icon: "5️⃣" }
-                ],
-                sentenceParts: {
-                    col1: { title: "Subject", items: ["I have", "I see"] },
-                    col2: { title: "Number", items: ["one", "two", "three", "five"] },
-                    col3: { title: "Object", items: ["pens", "books", "apples", "cars"] }
-                }
-            },
-            // UNIT 15
-            {
-                id: "unit15", title: { en: "15: My Room", de: "15: Mein Zimmer", ar: "15: غرفتي" }, icon: "🛏️",
-                vocab: [
-                    { en: "bed", de: "Bett", ar: "سرير", icon: "🛏️" },
-                    { en: "chair", de: "Stuhl", ar: "كرسي", icon: "🪑" },
-                    { en: "desk", de: "Tisch", ar: "طاولة", icon: "🖥️" },
-                    { en: "lamp", de: "Lampe", ar: "مصباح", icon: "💡" },
-                    { en: "door", de: "Tür", ar: "باب", icon: "🚪" }
-                ],
-                sentenceParts: {
-                    col1: { title: "Where?", items: ["In my room", "Next to me"] },
-                    col2: { title: "Is", items: ["is"] },
-                    col3: { title: "Object", items: ["a bed", "a chair", "a desk", "a lamp"] }
-                }
-            },
-            // UNIT 16
-            {
-                id: "unit16", title: { en: "16: Feelings", de: "16: Gefühle", ar: "16: المشاعر" }, icon: "😊",
-                vocab: [
-                    { en: "happy", de: "glücklich", ar: "سعيد", icon: "😊" },
-                    { en: "sad", de: "traurig", ar: "حزين", icon: "😢" },
-                    { en: "tired", de: "müde", ar: "متعب", icon: "😴" },
-                    { en: "hungry", de: "hungrig", ar: "جائع", icon: "😋" },
-                    { en: "sick", de: "krank", ar: "مريض", icon: "🤒" }
-                ],
-                sentenceParts: {
-                    col1: { title: "Person", items: ["I am", "He is", "She is"] },
-                    col2: { title: "Very", items: ["very", "a little"] },
-                    col3: { title: "Feeling", items: ["happy", "sad", "tired", "hungry"] }
-                }
-            },
-            // UNIT 17
-            {
-                id: "unit17", title: { en: "17: Jobs", de: "17: Berufe", ar: "17: الوظائف" }, icon: "👮",
-                vocab: [
-                    { en: "teacher", de: "Lehrer", ar: "معلم", icon: "👨‍🏫" },
-                    { en: "doctor", de: "Arzt", ar: "طبيب", icon: "👨‍⚕️" },
-                    { en: "police", de: "Polizei", ar: "شرطة", icon: "👮" },
-                    { en: "driver", de: "Fahrer", ar: "سائق", icon: "🚕" }
-                ],
-                sentenceParts: {
-                    col1: { title: "Person", items: ["My father", "My mother"] },
-                    col2: { title: "Verb", items: ["is a"] },
-                    col3: { title: "Job", items: ["teacher", "doctor", "driver", "police officer"] }
-                }
-            },
-            // UNIT 18
-            {
-                id: "unit18", title: { en: "18: Colors", de: "18: Farben", ar: "18: الألوان" }, icon: "🎨",
-                vocab: [
-                    { en: "red", de: "Rot", ar: "أحمر", icon: "🔴" },
-                    { en: "blue", de: "Blau", ar: "أزرق", icon: "🔵" },
-                    { en: "green", de: "Grün", ar: "أخضر", icon: "🟢" },
-                    { en: "yellow", de: "Gelb", ar: "أصفر", icon: "🟡" },
-                    { en: "black", de: "Schwarz", ar: "أسود", icon: "⚫" }
-                ],
-                sentenceParts: {
-                    col1: { title: "Object", items: ["The car", "The ball", "My shirt"] },
-                    col2: { title: "Is", items: ["is"] },
-                    col3: { title: "Color", items: ["red", "blue", "green", "black"] }
-                }
-            },
-            // UNIT 19
-            {
-                id: "unit19", title: { en: "19: At Home", de: "19: Zu Hause", ar: "19: في المنزل" }, icon: "🏠",
-                vocab: [
-                    { en: "kitchen", de: "Küche", ar: "مطبخ", icon: "🍳" },
-                    { en: "bathroom", de: "Bad", ar: "حمام", icon: "🛁" },
-                    { en: "garden", de: "Garten", ar: "حديقة", icon: "🌻" },
-                    { en: "living room", de: "Wohnzimmer", ar: "غرفة المعيشة", icon: "🛋️" }
-                ],
-                sentenceParts: {
-                    col1: { title: "Who?", items: ["I am", "Mom is"] },
-                    col2: { title: "Where?", items: ["in the"] },
-                    col3: { title: "Room", items: ["kitchen", "garden", "bathroom"] }
-                }
-            },
-            // UNIT 20
-            {
-                id: "unit20", title: { en: "20: Nature", de: "20: Natur", ar: "20: الطبيعة" }, icon: "🌳",
-                vocab: [
-                    { en: "tree", de: "Baum", ar: "شجرة", icon: "🌳" },
-                    { en: "flower", de: "Blume", ar: "زهرة", icon: "🌸" },
-                    { en: "sun", de: "Sonne", ar: "شمس", icon: "☀️" },
-                    { en: "moon", de: "Mond", ar: "قمر", icon: "🌙" }
-                ],
-                sentenceParts: {
-                    col1: { title: "Start", items: ["I see a", "Look at the"] },
-                    col2: { title: "Adjective", items: ["big", "beautiful", "green"] },
-                    col3: { title: "Object", items: ["tree", "flower", "sun", "moon"] }
-                }
-            }
-        ];
 
         // ==========================================
         // 3. APP LOGIC
         // ==========================================
         
+        // Text sicher in onclick='...' einsetzen (Apostrophe wie in "o'clock")
+        const js = (t) => String(t).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+
         const app = {
             currentUnitId: "all_words",
             activeTab: 'list',
@@ -824,6 +230,7 @@
                         <div class="flex items-center gap-2">
                             <span class="text-lg">${unit.icon}</span> 
                             <span>${unit.title.en}</span>
+                            ${unit.neu ? '<span class="bg-yellow-400 text-yellow-900 text-[9px] px-1.5 py-0.5 rounded-full font-extrabold">NEW</span>' : ''}
                         </div>
                         <div class="flex flex-col text-[10px] leading-tight opacity-80 w-full items-start">
                             <span>${unit.title.de}</span>
@@ -923,8 +330,8 @@
                                     <div class="flex justify-between items-start mb-2">
                                         <span class="text-4xl">${word.icon}</span>
                                         <div class="flex gap-2">
-                                            <button onclick="event.stopPropagation(); app.speak('${word.ar}', 'ar-SA', '${word.en}')" class="w-10 h-10 flex items-center justify-center bg-orange-100 text-orange-600 rounded-full hover:bg-orange-200">🇸🇦 🔊</button>
-                                            <button onclick="event.stopPropagation(); app.speak('${word.en.replace(/'/g, "\\'")}', 'en-US', '${word.en}')" class="w-10 h-10 flex items-center justify-center bg-blue-100 text-blue-600 rounded-full hover:bg-blue-200">🇬🇧 🔊</button>
+                                            <button onclick="event.stopPropagation(); app.speak('${js(word.ar)}', 'ar-SA', '${js(word.en)}')" class="w-10 h-10 flex items-center justify-center bg-orange-100 text-orange-600 rounded-full hover:bg-orange-200">🇸🇦 🔊</button>
+                                            <button onclick="event.stopPropagation(); app.speak('${js(word.en)}', 'en-US', '${js(word.en)}')" class="w-10 h-10 flex items-center justify-center bg-blue-100 text-blue-600 rounded-full hover:bg-blue-200">🇬🇧 🔊</button>
                                         </div>
                                     </div>
                                     <h3 class="text-2xl font-bold text-gray-800">${word.en}</h3>
@@ -954,7 +361,7 @@
 
             renderSentences: function(container, unit) {
                 const sel = this.state.sentenceSelection;
-                const constructedSentence = (sel.col1 && sel.col2 && sel.col3) ? `${sel.col1} ${sel.col2} ${sel.col3}.` : "...";
+                const constructedSentence = (sel.col1 && sel.col2 && sel.col3) ? `${sel.col1} ${sel.col2} ${sel.col3}${unit.sentenceEnd || '.'}` : "...";
                 const isReady = (sel.col1 && sel.col2 && sel.col3);
                 const isTypedCorrectly = this.state.sentenceInput.trim() === constructedSentence;
 
@@ -971,7 +378,7 @@
                                 <div class="bg-blue-50 p-3 rounded-xl border border-blue-100">
                                     <h3 class="font-bold text-blue-800 mb-2 uppercase text-xs tracking-wider">${unit.sentenceParts[col].title}</h3>
                                     ${unit.sentenceParts[col].items.map(item => `
-                                        <button onclick="app.state.sentenceSelection.${col} = '${item}'; app.state.sentenceInput = ''; app.render()" 
+                                        <button onclick="app.state.sentenceSelection.${col} = '${js(item)}'; app.state.sentenceInput = ''; app.render()" 
                                             class="w-full p-2 mb-2 rounded text-left text-sm transition-all ${sel[col] === item ? 'bg-blue-600 text-white shadow-lg transform scale-105' : 'bg-white hover:bg-blue-100'}">
                                             ${item}
                                         </button>
@@ -990,14 +397,14 @@
                                 <div class="mt-4 pt-4 border-t border-gray-600">
                                     <p class="text-sm text-yellow-400 mb-2 text-center">👇 Type the sentence here / Schreib den Satz / اكتب الجملة 👇</p>
                                     <input type="text" 
-                                        value="${this.state.sentenceInput}"
+                                        value="${this.state.sentenceInput.replace(/"/g, '&quot;')}"
                                         oninput="app.state.sentenceInput = this.value; app.render()"
                                         class="w-full p-3 rounded text-gray-900 text-center font-mono outline-none border-4 ${isTypedCorrectly ? 'border-green-500 bg-green-50' : 'border-gray-500'}" 
                                         placeholder="...">
                                     
                                     ${isTypedCorrectly ? `
                                         <div class="mt-4 text-center">
-                                            <button onclick="app.addSentence('${constructedSentence}'); app.state.sentenceSelection={}; app.state.sentenceInput=''; app.speak('Excellent'); app.render()" 
+                                            <button onclick="app.addSentence('${js(constructedSentence)}'); app.state.sentenceSelection={}; app.state.sentenceInput=''; app.speak('Excellent'); app.render()" 
                                                 class="bg-green-500 hover:bg-green-400 text-white font-bold py-2 px-8 rounded-full shadow-lg animate-bounce flex flex-col items-center mx-auto">
                                                 <span>✅ ${UI.btn.checkSave.en}</span>
                                                 <span class="text-[10px] font-normal">${UI.btn.checkSave.de}</span>
@@ -1015,7 +422,7 @@
                                 ${this.data.sentences.map(s => `
                                     <div class="bg-blue-50 p-2 rounded flex justify-between items-center">
                                         <span class="font-medium text-gray-800">${s}</span>
-                                        <button onclick="app.speak('${s.replace(/'/g, "\\'")}')" class="text-blue-500 hover:bg-blue-100 p-1 rounded">🔊</button>
+                                        <button onclick="app.speak('${js(s)}')" class="text-blue-500 hover:bg-blue-100 p-1 rounded">🔊</button>
                                     </div>
                                 `).join('')}
                                 ${this.data.sentences.length === 0 ? '<p class="text-xs text-gray-400 italic">No sentences yet.</p>' : ''}
@@ -1040,7 +447,7 @@
                         </div>
                         <div class="divide-y divide-gray-100 max-h-[70vh] overflow-y-auto">
                             ${unit.vocab.map(w => `
-                                <div class="p-3 flex items-center justify-between hover:bg-yellow-50 cursor-pointer" onclick="app.speak('${w.en.replace(/'/g, "\\'")}')">
+                                <div class="p-3 flex items-center justify-between hover:bg-yellow-50 cursor-pointer" onclick="app.speak('${js(w.en)}', 'en-US', '${js(w.en)}')">
                                     <div class="flex items-center gap-3">
                                         <span class="text-2xl">${w.icon}</span>
                                         <div>
@@ -1160,7 +567,7 @@
             // HELPER Methods for Games
             initMemoryGame: function() {
                 const unit = this.getUnit();
-                let pool = unit.vocab;
+                let pool = [...unit.vocab].sort(() => 0.5 - Math.random());
                 if (pool.length < 6) pool = [...pool, ...pool].slice(0,6);
                 else pool = pool.slice(0,6);
 
@@ -1206,7 +613,9 @@
             
             initScrambleGame: function() {
                 const unit = this.getUnit();
-                this.state.scrambleWord = unit.vocab[Math.floor(Math.random() * unit.vocab.length)];
+                const short = unit.vocab.filter(v => v.en.trim().split(/\s+/).length <= 2);
+                const pool = short.length ? short : unit.vocab;
+                this.state.scrambleWord = pool[Math.floor(Math.random() * pool.length)];
                 this.state.scrambleInput = "";
             },
 
