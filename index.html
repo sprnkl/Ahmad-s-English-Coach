@@ -51,7 +51,7 @@
     <div id="app-content" class="container mx-auto max-w-3xl p-4 min-h-[60vh]"></div>
 
     <!-- LERNINHALTE (alle Lernfelder) -->
-    <script src="lernfelder.js"></script>
+    <script src="lernfelder.js?v=2"></script>
 
     <!-- JAVASCRIPT LOGIC -->
     <script>
@@ -160,40 +160,43 @@
 
             // --- AUDIO (HYBRID MODE) ---
             speak: function(text, lang = 'en-US', key = null) {
+                // Laufendes Audio stoppen, damit nichts übereinander spielt
+                if (this.currentAudio) { try { this.currentAudio.pause(); } catch(e) {} }
                 if (key) {
                     const cleanKey = key.toLowerCase().replace(/[^a-z0-9]/g, '_');
                     const suffix = lang.startsWith('ar') ? 'ar' : 'en';
-                    const audioPath = `${cleanKey}_${suffix}.mp3`;
-                    
-                    const audio = new Audio(audioPath);
-                    audio.onerror = () => {
+                    const audio = new Audio(`${cleanKey}_${suffix}.mp3`);
+                    this.currentAudio = audio;
+                    let fallbackDone = false;
+                    const fallback = () => {          // nur EINMAL Browser-Stimme
+                        if (fallbackDone || this.currentAudio !== audio) return;
+                        fallbackDone = true;
                         this.speakTTS(text, lang);
                     };
-                    
-                    const playPromise = audio.play();
-                    if (playPromise !== undefined) {
-                        playPromise.catch(e => {
-                            this.speakTTS(text, lang);
-                        });
-                    }
-                    return; 
+                    audio.onerror = fallback;
+                    const p = audio.play();
+                    if (p && p.catch) p.catch(fallback);
+                    return;
                 }
                 this.speakTTS(text, lang);
             },
 
             speakTTS: function(text, lang) {
                 if (!('speechSynthesis' in window)) return;
-                window.speechSynthesis.cancel();
+                const synth = window.speechSynthesis;
                 const u = new SpeechSynthesisUtterance(text);
                 u.lang = lang;
                 u.rate = 0.9;
-                
-                const voices = window.speechSynthesis.getVoices();
                 const mainLang = lang.split('-')[0];
-                const voice = voices.find(v => v.lang.startsWith(mainLang));
+                const voice = synth.getVoices().find(v => v.lang.replace('_', '-').startsWith(mainLang));
                 if (voice) u.voice = voice;
-                
-                window.speechSynthesis.speak(u);
+                // Chrome-Fehler: speak() direkt nach cancel() bleibt stumm -> kurz warten
+                if (synth.speaking || synth.pending) {
+                    synth.cancel();
+                    setTimeout(() => synth.speak(u), 120);
+                } else {
+                    synth.speak(u);
+                }
             },
 
             testAudio: function() { this.speak("Hello! Audio is working."); },
